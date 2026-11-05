@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       LeadShield
+ * Plugin Name:       LeadShield – Block Fake Leads & Form Spam
  * Plugin URI:        https://leadshield.ai/docs#wordpress
  * Description:       Blocks fake, bot and AI-generated form submissions in real time — before they reach your inbox or CRM. Works with Contact Form 7, WPForms, Gravity Forms, Elementor, WooCommerce and any other form. Free plan available.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            LeadShield.ai
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Never allow direct file access.
 }
 
-define( 'LEADSHIELD_VERSION', '1.0.0' );
+define( 'LEADSHIELD_VERSION', '1.0.1' );
 define( 'LEADSHIELD_OPTION_KEY', 'leadshield_api_key' );
 define( 'LEADSHIELD_OPTION_BADGE', 'leadshield_show_badge' );
 define( 'LEADSHIELD_OPTION_SELECTOR', 'leadshield_form_selector' );

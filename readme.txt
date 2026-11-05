@@ -1,10 +1,10 @@
-=== LeadShield ===
+=== LeadShield – Block Fake Leads & Form Spam ===
 Contributors: leadshieldai
 Tags: spam protection, contact form spam, bot protection, form validation, anti-spam
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,15 +115,23 @@ Submissions pass through unvalidated until the limit resets on the 1st — your 
 == Screenshots ==
 
 1. The settings screen — paste your API key and you are protected.
-2. The dashboard: what was blocked, and the plain-English reason for each verdict.
-3. A blocked submission showing its risk score and reasons.
+2. The dashboard, shown with sample data: what was blocked, and the plain-English reason for each verdict.
+3. Blocked submissions opened up, shown with sample data: each one's risk score and reasons.
 
 == Changelog ==
+
+= 1.0.1 =
+* A clearer name in the plugin directory: LeadShield – Block Fake Leads & Form Spam.
+* Added screenshots of the settings screen and dashboard to the listing.
+* Nothing changes in how your forms are screened, and there is nothing to reconfigure.
 
 = 1.0.0 =
 * Initial release: real-time form screening, settings screen with API key, optional credit badge (off by default), suspicious-blocking toggle and optional form selector.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+A clearer plugin name and new screenshots. Nothing changes on your site.
 
 = 1.0.0 =
 Initial release.
