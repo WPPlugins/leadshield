@@ -17,6 +17,7 @@ $leadshield_options = array(
 	'leadshield_show_badge',
 	'leadshield_form_selector',
 	'leadshield_block_suspicious',
+	'leadshield_exit_rescue',
 );
 
 foreach ( $leadshield_options as $leadshield_option ) {

@@ -4,7 +4,7 @@ Tags: spam protection, contact form spam, bot protection, form validation, anti-
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ LeadShield screens every submission in real time and blocks the fakes before the
 * **AI content analysis** *(Pro and Agency — included in your first 14 days)* — reads the whole enquiry in context to spot machine-generated spam text and fabricated identities
 
 Every submission gets a 0–100 risk score and a plain-English reason, so you always know *why* something was blocked.
+
+= Exit Rescue (optional) =
+
+When a visitor has typed into a form and goes to leave without sending it, one short note can remind them it hasn't been sent and take them back to it. It is off by default: switch it on in Settings → LeadShield. It shows at most once per page and never stops anyone leaving, and it runs only in the visitor's browser, so nothing they type is sent anywhere or stored unless they submit the form.
 
 = Fail-open by design =
 
@@ -56,7 +60,7 @@ Every account starts with 14 days of Pro — no card — and then stays on the F
 
 = Privacy =
 
-The plugin sets no cookies and no browser storage on your visitors, and loads no third-party tracking. Screened lead data is deleted automatically after 90 days by default (configurable, down to zero, on the Agency plan). Exactly what is sent, and when, is listed under External services below.
+The plugin sets no cookies and no browser storage on your visitors, and loads no third-party tracking. Exit Rescue, if you switch it on, runs entirely in the visitor's browser and sends nothing. Screened lead data is deleted automatically after 90 days by default (configurable, down to zero, on the Agency plan). Exactly what is sent, and when, is listed under External services below.
 
 == Installation ==
 
@@ -75,6 +79,7 @@ Once a key is saved:
 * Front-end pages load the LeadShield script from https://leadshield.ai/js/shield.js. As with any externally hosted script, the visitor's browser connects to leadshield.ai to fetch it, so the service receives the visitor's IP address and browser user agent.
 * When a visitor submits a protected form, the script sends the form's email, name, company, phone and message fields, the page address, how long the form took to fill in, whether keys, mouse or touch were used, a one-way device hash and any ad-click IDs in the page address (such as gclid or fbclid) to https://leadshield.ai/api/validate, which replies with a verdict. The visitor's IP address and user agent are part of that request.
 * Nothing is sent from a form until it is submitted.
+* Exit Rescue, if you switch it on, makes no requests of its own. When a visitor submits a form after its reminder, that submission carries one extra yes/no value saying the reminder was shown.
 
 The service is provided by LeadShield.ai: [terms of service](https://leadshield.ai/terms), [privacy policy](https://leadshield.ai/privacy).
 
@@ -108,6 +113,10 @@ Yes. Every account starts with 14 days of Pro, then stays on the Free plan — 1
 
 Only if you switch it on in Settings → LeadShield. It is off by default.
 
+= What is Exit Rescue? =
+
+An optional reminder, off by default. When a visitor has typed into a form and goes to leave without sending it, a short note says the form hasn't been sent and offers to take them back to it. It checks only whether the form's fields are filled in, never what they say, and nothing is sent or stored unless the visitor submits. It skips search boxes, login forms and forms already sent, and shows at most once per page.
+
 = What happens if I hit my monthly limit? =
 
 Submissions pass through unvalidated until the limit resets on the 1st — your forms keep working normally. You are emailed at 80% and 100% so it never happens as a surprise.
@@ -120,6 +129,10 @@ Submissions pass through unvalidated until the limit resets on the 1st — your 
 
 == Changelog ==
 
+= 1.0.2 =
+* New, optional Exit Rescue setting (off by default): one short reminder when a visitor goes to leave a form they've started without sending it. It runs only in the visitor's browser and sends nothing unless they submit.
+* Nothing else changes in how your forms are screened.
+
 = 1.0.1 =
 * A clearer name in the plugin directory: LeadShield – Block Fake Leads & Form Spam.
 * Added screenshots of the settings screen and dashboard to the listing.
@@ -129,6 +142,9 @@ Submissions pass through unvalidated until the limit resets on the 1st — your 
 * Initial release: real-time form screening, settings screen with API key, optional credit badge (off by default), suspicious-blocking toggle and optional form selector.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds an optional Exit Rescue reminder, off by default. Nothing changes on your site unless you switch it on.
 
 = 1.0.1 =
 A clearer plugin name and new screenshots. Nothing changes on your site.

@@ -3,7 +3,7 @@
  * Plugin Name:       LeadShield – Block Fake Leads & Form Spam
  * Plugin URI:        https://leadshield.ai/docs#wordpress
  * Description:       Blocks fake, bot and AI-generated form submissions in real time — before they reach your inbox or CRM. Works with Contact Form 7, WPForms, Gravity Forms, Elementor, WooCommerce and any other form. Free plan available.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            LeadShield.ai
@@ -19,11 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Never allow direct file access.
 }
 
-define( 'LEADSHIELD_VERSION', '1.0.1' );
+define( 'LEADSHIELD_VERSION', '1.0.2' );
 define( 'LEADSHIELD_OPTION_KEY', 'leadshield_api_key' );
 define( 'LEADSHIELD_OPTION_BADGE', 'leadshield_show_badge' );
 define( 'LEADSHIELD_OPTION_SELECTOR', 'leadshield_form_selector' );
 define( 'LEADSHIELD_OPTION_BLOCK_SUSPICIOUS', 'leadshield_block_suspicious' );
+define( 'LEADSHIELD_OPTION_EXIT_RESCUE', 'leadshield_exit_rescue' );
 
 /**
  * Enqueue the LeadShield script on the front end.
@@ -80,6 +81,11 @@ function leadshield_add_script_attributes( $tag, $handle, $src ) {
 	if ( ! get_option( LEADSHIELD_OPTION_BLOCK_SUSPICIOUS, '1' ) ) {
 		$attributes .= ' data-block-suspicious="false"';
 	}
+	// Exit Rescue runs only in the visitor's browser and sends nothing, so it is
+	// switched on here rather than fetched from the LeadShield dashboard.
+	if ( get_option( LEADSHIELD_OPTION_EXIT_RESCUE, '' ) ) {
+		$attributes .= ' data-exit-rescue="true"';
+	}
 	$selector = trim( (string) get_option( LEADSHIELD_OPTION_SELECTOR, '' ) );
 	if ( '' !== $selector ) {
 		$attributes .= sprintf( ' data-form-selector="%s"', esc_attr( $selector ) );
@@ -131,6 +137,15 @@ function leadshield_register_settings() {
 			'type'              => 'boolean',
 			'sanitize_callback' => 'leadshield_sanitize_checkbox',
 			'default'           => true,
+		)
+	);
+	register_setting(
+		'leadshield_settings',
+		LEADSHIELD_OPTION_EXIT_RESCUE,
+		array(
+			'type'              => 'boolean',
+			'sanitize_callback' => 'leadshield_sanitize_checkbox',
+			'default'           => false, // Off until the site owner opts in.
 		)
 	);
 	register_setting(
@@ -256,6 +271,19 @@ function leadshield_render_settings_page() {
 						</label>
 						<p class="description">
 							<?php esc_html_e( 'Optional and off by default. Switch it on to show visitors their details are being screened.', 'leadshield' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Exit Rescue', 'leadshield' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="<?php echo esc_attr( LEADSHIELD_OPTION_EXIT_RESCUE ); ?>"
+							       value="1" <?php checked( get_option( LEADSHIELD_OPTION_EXIT_RESCUE, '' ) ); ?> />
+							<?php esc_html_e( 'Remind visitors who start a form and go to leave without sending it', 'leadshield' ); ?>
+						</label>
+						<p class="description">
+							<?php esc_html_e( 'Optional and off by default. Shows one short note that the form has not been sent, at most once per page, and never stops anyone leaving. It runs only in the browser: nothing a visitor types is sent anywhere or stored unless they submit the form.', 'leadshield' ); ?>
 						</p>
 					</td>
 				</tr>
