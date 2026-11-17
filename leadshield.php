@@ -3,7 +3,7 @@
  * Plugin Name:       LeadShield – Block Fake Leads & Form Spam
  * Plugin URI:        https://leadshield.ai/docs#wordpress
  * Description:       Blocks fake, bot and AI-generated form submissions in real time — before they reach your inbox or CRM. Works with Contact Form 7, WPForms, Gravity Forms, Elementor, WooCommerce and any other form. Free plan available.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            LeadShield.ai
@@ -19,12 +19,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Never allow direct file access.
 }
 
-define( 'LEADSHIELD_VERSION', '1.0.2' );
+define( 'LEADSHIELD_VERSION', '1.0.3' );
 define( 'LEADSHIELD_OPTION_KEY', 'leadshield_api_key' );
 define( 'LEADSHIELD_OPTION_BADGE', 'leadshield_show_badge' );
 define( 'LEADSHIELD_OPTION_SELECTOR', 'leadshield_form_selector' );
 define( 'LEADSHIELD_OPTION_BLOCK_SUSPICIOUS', 'leadshield_block_suspicious' );
 define( 'LEADSHIELD_OPTION_EXIT_RESCUE', 'leadshield_exit_rescue' );
+
+// Checks submissions on the server too, so bots that post straight to a form
+// without running the page's script are caught (since 1.0.3).
+require_once __DIR__ . '/server-check.php';
 
 /**
  * Enqueue the LeadShield script on the front end.
@@ -133,6 +137,15 @@ function leadshield_register_settings() {
 	register_setting(
 		'leadshield_settings',
 		LEADSHIELD_OPTION_BLOCK_SUSPICIOUS,
+		array(
+			'type'              => 'boolean',
+			'sanitize_callback' => 'leadshield_sanitize_checkbox',
+			'default'           => true,
+		)
+	);
+	register_setting(
+		'leadshield_settings',
+		LEADSHIELD_OPTION_SERVER_CHECK,
 		array(
 			'type'              => 'boolean',
 			'sanitize_callback' => 'leadshield_sanitize_checkbox',
@@ -258,6 +271,19 @@ function leadshield_render_settings_page() {
 						</label>
 						<p class="description">
 							<?php esc_html_e( 'Untick to block only high-confidence junk (score 70+) and let borderline leads through, flagged in your dashboard.', 'leadshield' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Server check', 'leadshield' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="<?php echo esc_attr( LEADSHIELD_OPTION_SERVER_CHECK ); ?>"
+							       value="1" <?php checked( get_option( LEADSHIELD_OPTION_SERVER_CHECK, '1' ) ); ?> />
+							<?php esc_html_e( 'Also check submissions on this server (recommended)', 'leadshield' ); ?>
+						</label>
+						<p class="description">
+							<?php esc_html_e( 'Catches bots that post straight to your forms without running the page, which the browser check alone can\'t see. Covers Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Ninja Forms, Formidable Forms and WooCommerce registration. A submission the browser already checked isn\'t checked or counted again. Off while "Limit to specific forms" below is set.', 'leadshield' ); ?>
 						</p>
 					</td>
 				</tr>

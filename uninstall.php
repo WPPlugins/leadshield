@@ -18,11 +18,14 @@ $leadshield_options = array(
 	'leadshield_form_selector',
 	'leadshield_block_suspicious',
 	'leadshield_exit_rescue',
+	'leadshield_server_check',
 );
 
 foreach ( $leadshield_options as $leadshield_option ) {
 	delete_option( $leadshield_option );
 }
+delete_transient( 'leadshield_pass_key' );
+delete_transient( 'leadshield_pass_key_fetched' );
 
 // Multisite: clear the same options on every site in the network.
 if ( is_multisite() ) {
