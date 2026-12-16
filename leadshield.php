@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       LeadShield – Block Fake Leads & Form Spam
+ * Plugin Name:       LeadShield – AI Anti-Spam & Fake Lead Blocker for WordPress Forms (No CAPTCHA)
  * Plugin URI:        https://leadshield.ai/docs#wordpress
- * Description:       Blocks fake, bot and AI-generated form submissions in real time — before they reach your inbox or CRM. Works with Contact Form 7, WPForms, Gravity Forms, Elementor, WooCommerce and any other form. Free plan available.
- * Version:           1.0.3
+ * Description:       Blocks spam, bots and fake leads on your forms in real time, with no CAPTCHA, and on Pro reads each message with AI. Works with Contact Form 7, WPForms, Gravity Forms, Elementor, Ninja Forms, Formidable Forms, WooCommerce and any other form. Free plan available.
+ * Version:           1.0.4
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            LeadShield.ai
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Never allow direct file access.
 }
 
-define( 'LEADSHIELD_VERSION', '1.0.3' );
+define( 'LEADSHIELD_VERSION', '1.0.4' );
 define( 'LEADSHIELD_OPTION_KEY', 'leadshield_api_key' );
 define( 'LEADSHIELD_OPTION_BADGE', 'leadshield_show_badge' );
 define( 'LEADSHIELD_OPTION_SELECTOR', 'leadshield_form_selector' );
@@ -218,11 +218,33 @@ function leadshield_render_settings_page() {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'LeadShield', 'leadshield' ); ?></h1>
 
+		<?php
+		// Form Check (free, on leadshield.ai) reads one public page and never submits
+		// it. Only this site's address goes in the link, and only if the owner clicks.
+		$leadshield_scan_url = add_query_arg(
+			array(
+				'url'          => rawurlencode( home_url( '/' ) ),
+				'utm_source'   => 'wordpress',
+				'utm_medium'   => 'plugin',
+				'utm_campaign' => 'form-check',
+			),
+			'https://leadshield.ai/tools/form-check'
+		);
+		?>
 		<?php if ( $is_active ) : ?>
 			<div class="notice notice-success inline" style="margin:16px 0;padding:10px 12px;">
 				<p style="margin:0;">
 					<strong><?php esc_html_e( 'Protection is active.', 'leadshield' ); ?></strong>
 					<?php esc_html_e( 'Every form on your site is now screened in real time. Test it by submitting one of your own forms with test@mailinator.com — it should be blocked, and appear in your dashboard within seconds.', 'leadshield' ); ?>
+				</p>
+				<p style="margin:8px 0 0;">
+					<?php
+					printf(
+						/* translators: %s: link to Form Check */
+						esc_html__( 'To see what your forms show from outside, %s: LeadShield should be listed. It reads the page and never submits a form.', 'leadshield' ),
+						'<a href="' . esc_url( $leadshield_scan_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'scan a page with Form Check', 'leadshield' ) . '</a>'
+					);
+					?>
 				</p>
 			</div>
 		<?php else : ?>
@@ -234,6 +256,15 @@ function leadshield_render_settings_page() {
 						/* translators: %s: signup URL */
 						esc_html__( 'Do not have one yet? Create a free account at %s — no credit card. Every account starts with 14 days of Pro, then stays free at 100 leads a month.', 'leadshield' ),
 						'<a href="https://leadshield.ai/signup?utm_source=wordpress&amp;utm_medium=plugin&amp;utm_campaign=wp-directory" target="_blank" rel="noopener">leadshield.ai</a>'
+					);
+					?>
+				</p>
+				<p style="margin:8px 0 0;">
+					<?php
+					printf(
+						/* translators: %s: link to Form Check */
+						esc_html__( 'Not sure your forms need it? %s, free: it shows which spam protection the page shows from outside, and never submits a form.', 'leadshield' ),
+						'<a href="' . esc_url( $leadshield_scan_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Scan your contact page with Form Check', 'leadshield' ) . '</a>'
 					);
 					?>
 				</p>
